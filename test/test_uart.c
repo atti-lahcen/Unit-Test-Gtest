@@ -2,7 +2,7 @@
 #include "uart.h"
 #include <string.h>
 
-// Test fixture for UART tests
+// Test fixture for UART Tests
 typedef struct {
     uart_t* uart;
 } UARTTest;
