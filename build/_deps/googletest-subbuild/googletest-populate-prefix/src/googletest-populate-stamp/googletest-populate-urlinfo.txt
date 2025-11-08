@@ -1,0 +1,3 @@
+repository='external project URL'
+module='https://github.com/google/googletest/archive/03597a01ee50ed33e9fdab60b07f63baff99d6c1.zip'
+tag=''
