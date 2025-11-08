@@ -1,48 +1,46 @@
-# Update CMakeLists.txt for C project
-cat > CMakeLists.txt << 'EOF'
 cmake_minimum_required(VERSION 3.12)
 project(Unit_Test_Gtest_C)
 
-# Set C standard
+# Set both C and C++ standards
 set(CMAKE_C_STANDARD 11)
+set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Google Test
-include(FetchContent)
-FetchContent_Declare(
-  googletest
-  URL https://github.com/google/googletest/archive/03597a01ee50ed33e9fdab60b07f63baff99d6c1.zip
-)
+# Find Google Test
+find_package(GTest REQUIRED)
+find_package(Threads REQUIRED)
 
-FetchContent_MakeAvailable(googletest)
+# Print debug information
+message(STATUS "GTest include directories: ${GTEST_INCLUDE_DIRS}")
+message(STATUS "GTest libraries: ${GTEST_LIBRARIES}")
 
 # Include directories
 include_directories(include)
+include_directories(${GTEST_INCLUDE_DIRS})
 
-# Find all source files
+# Find source files
 file(GLOB SRC_FILES "src/*.c")
 file(GLOB TEST_FILES "test/*.c")
 
-# Print found files for debugging
-message("Found source files: ${SRC_FILES}")
-message("Found test files: ${TEST_FILES}")
+message(STATUS "Source files: ${SRC_FILES}")
+message(STATUS "Test files: ${TEST_FILES}")
 
-# Create library from source files
-if(SRC_FILES)
-    add_library(uart_lib ${SRC_FILES})
-endif()
+# Create UART library from C files
+add_library(uart_lib ${SRC_FILES})
 
-# Create test executable
-if(TEST_FILES)
-    add_executable(run_tests ${TEST_FILES})
-    if(SRC_FILES)
-        target_link_libraries(run_tests uart_lib gtest gtest_main pthread)
-    else()
-        target_link_libraries(run_tests gtest gtest_main pthread)
-    endif()
-    
-    # Enable testing
-    include(GoogleTest)
-    gtest_discover_tests(run_tests)
-endif()
-EOF
+# Create test executable - compile C files as C++ for Google Test compatibility
+add_executable(run_tests ${TEST_FILES})
+
+# Set C++ compiler for test files
+set_source_files_properties(${TEST_FILES} PROPERTIES LANGUAGE CXX)
+
+# Link libraries
+target_link_libraries(run_tests uart_lib GTest::gtest GTest::gtest_main Threads::Threads)
+
+# Enable testing
+include(GoogleTest)
+gtest_discover_tests(run_tests)
+
+# Generate compile_commands.json for IDE support
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
