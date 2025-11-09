@@ -5,7 +5,7 @@
 #include <unistd.h>
 #include <stdint.h>
 
-// Global mock buffer for testing
+// Global mock buffer for testings
 static char mock_response_buffer[1024] = {0};
 static bool mock_response_set = false;
 
