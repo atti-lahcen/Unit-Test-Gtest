@@ -5,7 +5,7 @@
 #include <unistd.h>
 #include <stdint.h>
 
-// Global mock buffer for testings
+// Global mock buffer for testing
 static char mock_response_buffer[1024] = {0};
 static bool mock_response_set = false;
 
@@ -15,7 +15,7 @@ uart_t* uart_create(void) {
         uart->connected = false;
         uart->current_port = NULL;
         uart->current_baudrate = 0;
-        uart->timeout_ms =800;
+        uart->timeout_ms =1000;
     }
     return uart;
 }
