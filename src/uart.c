@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include <stdint.h>
 
 // Global mock buffer for testing
 static char mock_response_buffer[1024] = {0};
