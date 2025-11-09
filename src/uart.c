@@ -15,7 +15,7 @@ uart_t* uart_create(void) {
         uart->connected = false;
         uart->current_port = NULL;
         uart->current_baudrate = 0;
-        uart->timeout_ms = 1000;
+        uart->timeout_ms =800;
     }
     return uart;
 }
